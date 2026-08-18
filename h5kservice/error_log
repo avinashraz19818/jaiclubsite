@@ -1,0 +1,5 @@
+[15-Jan-2026 13:34:05 UTC] PHP Notice:  Undefined index: new_pass in /home/sikkims3/public_html/a/save_data.php on line 4
+[15-Jan-2026 13:34:05 UTC] PHP Notice:  Undefined index: img1 in /home/sikkims3/public_html/a/save_data.php on line 10
+[15-Jan-2026 13:34:05 UTC] PHP Notice:  Trying to access array offset on value of type null in /home/sikkims3/public_html/a/save_data.php on line 10
+[15-Jan-2026 13:34:05 UTC] PHP Notice:  Undefined index: img2 in /home/sikkims3/public_html/a/save_data.php on line 13
+[15-Jan-2026 13:34:05 UTC] PHP Notice:  Trying to access array offset on value of type null in /home/sikkims3/public_html/a/save_data.php on line 13

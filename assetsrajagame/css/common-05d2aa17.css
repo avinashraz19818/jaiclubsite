@@ -222,6 +222,7 @@ ul {
     0% {
         opacity: 0
     }
+
     to {
         opacity: 1
     }
@@ -231,6 +232,7 @@ ul {
     0% {
         opacity: 0
     }
+
     to {
         opacity: 1
     }
@@ -240,6 +242,7 @@ ul {
     0% {
         opacity: 1
     }
+
     to {
         opacity: 0
     }
@@ -249,6 +252,7 @@ ul {
     0% {
         opacity: 1
     }
+
     to {
         opacity: 0
     }
@@ -259,6 +263,7 @@ ul {
         -webkit-transform: rotate(0);
         transform: rotate(0)
     }
+
     to {
         -webkit-transform: rotate(360deg);
         transform: rotate(360deg)
@@ -270,6 +275,7 @@ ul {
         -webkit-transform: rotate(0);
         transform: rotate(0)
     }
+
     to {
         -webkit-transform: rotate(360deg);
         transform: rotate(360deg)
@@ -3039,10 +3045,12 @@ ul {
         stroke-dasharray: 1, 200;
         stroke-dashoffset: 0
     }
+
     50% {
         stroke-dasharray: 90, 150;
         stroke-dashoffset: -40
     }
+
     to {
         stroke-dasharray: 90, 150;
         stroke-dashoffset: -120
@@ -3054,10 +3062,12 @@ ul {
         stroke-dasharray: 1, 200;
         stroke-dashoffset: 0
     }
+
     50% {
         stroke-dasharray: 90, 150;
         stroke-dashoffset: -40
     }
+
     to {
         stroke-dasharray: 90, 150;
         stroke-dashoffset: -120
@@ -6307,6 +6317,7 @@ ul {
 }
 
 @media (max-width:350px) {
+
     .van-calendar__top-info,
     .van-calendar__bottom-info {
         font-size: .12rem
@@ -6450,8 +6461,8 @@ ul {
     border: .01333rem solid var(--van-checkbox-border-color);
     -webkit-transition-duration: var(--van-checkbox-duration);
     transition-duration: var(--van-checkbox-duration);
-    -webkit-transition-property: color, border-color, background-color;
-    transition-property: color, border-color, background-color
+    -webkit-transition-property: color,border-color,background-color;
+    transition-property: color,border-color,background-color;
 }
 
 .van-checkbox__icon--round .van-icon {
@@ -6476,7 +6487,7 @@ ul {
 .van-checkbox__icon--checked .van-icon {
     color: var(--van-white);
     background-color: var(--van-checkbox-checked-icon-color);
-    border-color: var(--van-checkbox-checked-icon-color)
+    border-color: var(--van-checkbox-checked-icon-color);
 }
 
 .van-checkbox__icon--disabled {
@@ -7007,6 +7018,7 @@ ul {
         -webkit-transform: translate(110%);
         transform: translate(110%)
     }
+
     to {
         -webkit-transform: translate(var(--move-distance));
         transform: translate(var(--move-distance))
@@ -7018,6 +7030,7 @@ ul {
         -webkit-transform: translate(110%);
         transform: translate(110%)
     }
+
     to {
         -webkit-transform: translate(var(--move-distance));
         transform: translate(var(--move-distance))
@@ -8340,9 +8353,11 @@ ul {
     0% {
         opacity: 0
     }
+
     50% {
         opacity: 1
     }
+
     to {
         opacity: 0
     }
@@ -8352,9 +8367,11 @@ ul {
     0% {
         opacity: 0
     }
+
     50% {
         opacity: 1
     }
+
     to {
         opacity: 0
     }
@@ -8486,6 +8503,7 @@ ul {
         -webkit-transform: translateY(var(--van-translate));
         transform: translateY(var(--van-translate))
     }
+
     to {
         -webkit-transform: translateY(0);
         transform: translateY(0)
@@ -8497,6 +8515,7 @@ ul {
         -webkit-transform: translateY(var(--van-translate));
         transform: translateY(var(--van-translate))
     }
+
     to {
         -webkit-transform: translateY(0);
         transform: translateY(0)
@@ -8508,6 +8527,7 @@ ul {
         -webkit-transform: translateY(0);
         transform: translateY(0)
     }
+
     to {
         -webkit-transform: translateY(var(--van-translate));
         transform: translateY(var(--van-translate))
@@ -8519,6 +8539,7 @@ ul {
         -webkit-transform: translateY(0);
         transform: translateY(0)
     }
+
     to {
         -webkit-transform: translateY(var(--van-translate));
         transform: translateY(var(--van-translate))

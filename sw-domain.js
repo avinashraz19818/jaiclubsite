@@ -1,7 +1,7 @@
 // 获取域名列表
 async function fetchDomainList() {
     try {
-        const list = (await useStore(['domainInfo'])) ? .domainInfo ? .landingDomainList;
+        const list = (await useStore(['domainInfo']))?.domainInfo?.landingDomainList || [];
         console.log('list', list);
         if (list.length) {
             log("0018", list);
@@ -18,7 +18,7 @@ async function checkDomainAvailability(domain) {
     try {
         console.log('🌙', domain)
         const res = await (await fetch(domain));
-        return res ? .ok ? domain : false;
+        return res?.ok ? domain : false;
     } catch (error) {
         console.error(`Error checking domain ${domain}:`, error);
         return false;

@@ -1,6 +1,15 @@
 {
     "data": [
         {
+            "id": 2,
+            "typeNameCode": 9302,
+            "categoryCode": "Popular",
+            "categoryName": "热门游戏",
+            "state": 1,
+            "sort": 8,
+            "categoryImg": "https://ossimg.jaiclubpay.com/jaiclub/gamecategory/gamecategory_20260317195836xmjh.png"
+        },
+        {
             "id": 1,
             "typeNameCode": 9301,
             "categoryCode": "Lottery",
@@ -17,15 +26,6 @@
             "state": 1,
             "sort": 9,
             "categoryImg": "https://ossimg.jaiclubpay.com/jaiclub/gamecategory/gamecategory_202603241755279vxy.png"
-        },
-        {
-            "id": 2,
-            "typeNameCode": 9302,
-            "categoryCode": "Popular",
-            "categoryName": "热门游戏",
-            "state": 1,
-            "sort": 8,
-            "categoryImg": "https://ossimg.jaiclubpay.com/jaiclub/gamecategory/gamecategory_20260317195836xmjh.png"
         },
         {
             "id": 4,

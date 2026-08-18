@@ -45,8 +45,8 @@
     left: 0;
     bottom: 0;
     height: .78667rem;
-    background-image: -webkit-linear-gradient(81deg, var(--bg_color_L2) 50%, transparent 50%);
-    background-image: linear-gradient(9deg, var(--bg_color_L2) 50%, transparent 50%)
+    background-image: -webkit-linear-gradient(81deg, #1a1a2c 50%, transparent 50%);
+    background-image: linear-gradient(9deg, #1a1a2c 50%, transparent 50%);
 }
 
 .Betting__Popup-head[data-v-7f36fe93]:before {
@@ -56,8 +56,8 @@
     bottom: 0;
     width: 50%;
     height: .78667rem;
-    background-image: -webkit-linear-gradient(99deg, var(--bg_color_L2) 50%, transparent 50%);
-    background-image: linear-gradient(-9deg, var(--bg_color_L2) 50%, transparent 50%)
+    background-image: -webkit-linear-gradient(99deg, #1a1a2c 50%, transparent 50%);
+    background-image: linear-gradient(-9deg, #1a1a2c 50%, transparent 50%);
 }
 
 .Betting__Popup-head-title[data-v-7f36fe93] {

@@ -1,11 +1,29 @@
 <?php
-// GetWinTheLotteryResult - Returns result for a specific issue
-// type: 1=1min, 2=3min, 3=5min, 4=30sec
+// GetWinTheLotteryResult - Period khatam hone ke baad win/loss check + settlement.
+//
+// Frontend jaisa hi site ka period khatam hota hai, ye call hota hai:
+//   POST JSON {"issueNumber": ["20260818100010345"]}
+//
+// Kaam:
+//   1. Us issue ka REAL result draw server se laana (1 period piche wale rule se)
+//   2. User ki us issue ki 'perte' (pending) bets settle karna -
+//      jeetne par winning amount wallet me add + bet ka status win/loss update
+//   3. Frontend ko response dena jisse "Congratulations" tip dikhe
+//
+// Multipliers (2% service charge ke baad wali rakam par):
+//   green/red = x2 | 0/5 aane par matching color = x1.5
+//   violet = x4.5  | number = x9 | big/small = x2
 
-header("Access-Control-Allow-Origin: *");
-header("Content-Type: application/json; charset=utf-8");
-header("Access-Control-Allow-Methods: GET, POST, OPTIONS");
-header("Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With");
+include "../../conn.php";
+include "../../functions2.php";
+if (file_exists(__DIR__ . "/wingo_common.php")) include_once __DIR__ . "/wingo_common.php";
+
+header('Content-Type: application/json; charset=utf-8');
+header('Access-Control-Allow-Headers: Origin, X-Requested-With, Content-Type, Accept, Authorization, AR-REAL-IP');
+header('Access-Control-Allow-Credentials: true');
+$origin = isset($_SERVER['HTTP_ORIGIN']) ? $_SERVER['HTTP_ORIGIN'] : '*';
+header('Access-Control-Allow-Origin: ' . $origin);
+header('vary: Origin');
 
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     http_response_code(200);
@@ -14,108 +32,79 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
 
 date_default_timezone_set("Asia/Kolkata");
 
-$type = 1;
-if (isset($_GET['type'])) {
-    $type = intval($_GET['type']);
-} elseif (isset($_POST['type'])) {
-    $type = intval($_POST['type']);
-}
+// ===================== SETTINGS =====================
+$PERIOD_LAG = 1; // GetGameIssue.php ke barabar
+// ====================================================
 
-$issueNumber = '';
-if (isset($_GET['issueNumber'])) {
-    $issueNumber = $_GET['issueNumber'];
+$shnunc = date("Y-m-d H:i:s");
+$empty = ['code' => 0, 'msg' => 'Succeed', 'msgCode' => 0, 'data' => [], 'serviceNowTime' => $shnunc];
+
+// ---- issueNumber list ----
+$issues = [];
+$rawBody = file_get_contents('php://input');
+$jsonBody = json_decode($rawBody, true);
+if (is_array($jsonBody) && isset($jsonBody['issueNumber'])) {
+    $issues = is_array($jsonBody['issueNumber']) ? $jsonBody['issueNumber'] : [$jsonBody['issueNumber']];
+} elseif (isset($_GET['issueNumber'])) {
+    $issues = explode(',', $_GET['issueNumber']);
 } elseif (isset($_POST['issueNumber'])) {
-    $issueNumber = $_POST['issueNumber'];
+    $issues = explode(',', $_POST['issueNumber']);
 }
-
-if (!$issueNumber) {
-    echo json_encode([
-        'code' => 0,
-        'msg' => 'Succeed',
-        'msgCode' => 0,
-        'data' => ['status' => null, 'data' => null]
-    ]);
+$issues = array_values(array_filter(array_map('strval', $issues)));
+if (count($issues) === 0 || !function_exists('wingo_settle_issue')) {
+    echo json_encode($empty);
     exit();
 }
 
-// Fetch from external API
-$FILES = [
-    1 => "WinGo_1M/GetHistoryIssuePage.json",
-    2 => "WinGo_3M/GetHistoryIssuePage.json",
-    3 => "WinGo_5M/GetHistoryIssuePage.json",
-    4 => "WinGo_30S/GetHistoryIssuePage.json"
-];
-
-$BASE_URL = "https://draw.ar-lottery01.com/WinGo";
-
-if (!isset($FILES[$type])) {
-    echo json_encode([
-        'code' => 0,
-        'msg' => 'Succeed',
-        'msgCode' => 0,
-        'data' => ['status' => null, 'data' => null]
-    ]);
+// ---- JWT ----
+$authHeader = '';
+if (isset($_SERVER['HTTP_AUTHORIZATION'])) $authHeader = $_SERVER['HTTP_AUTHORIZATION'];
+elseif (isset($_SERVER['REDIRECT_HTTP_AUTHORIZATION'])) $authHeader = $_SERVER['REDIRECT_HTTP_AUTHORIZATION'];
+$bearer = explode(" ", $authHeader);
+$author = isset($bearer[1]) ? $bearer[1] : '';
+$data_auth = json_decode(is_jwt_valid($author), 1);
+if (!is_array($data_auth) || ($data_auth['status'] ?? '') !== 'Success') {
+    echo json_encode(['code' => 4, 'msg' => 'Login expired, please login again', 'msgCode' => 401, 'serviceNowTime' => $shnunc]);
     exit();
 }
+$uid = intval($data_auth['payload']['id']);
 
-$url = $BASE_URL . "/" . $FILES[$type];
+$out = [];
 
-$ch = curl_init();
-curl_setopt($ch, CURLOPT_URL, $url);
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-curl_setopt($ch, CURLOPT_USERAGENT, 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36');
-curl_setopt($ch, CURLOPT_TIMEOUT, 10);
+foreach ($issues as $issue) {
+    if (strlen($issue) < 14) continue;
+    $typeId = wingo_typeid_from_slot(substr($issue, 12, 1));
+    if (!$typeId) continue;
+    $cfg = wingo_cfg($typeId);
+    if (!$cfg) continue;
+    list($table, $interval, $slot, $file, $typeName) = $cfg;
 
-$response = curl_exec($ch);
-$httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-curl_close($ch);
+    // Result yahan aata hai (sabse naye $PERIOD_LAG results hidden rule ke saath)
+    $hist = wingo_published_results($file, $PERIOD_LAG);
+    if (!isset($hist[$issue])) continue;
+    $num = intval($hist[$issue]);
 
-if ($httpCode == 200 && $response) {
-    $json = json_decode($response, true);
-    
-    if (isset($json['data']['list'])) {
-        foreach ($json['data']['list'] as $item) {
-            if (($item['issueNumber'] ?? '') == $issueNumber) {
-                $number = $item['number'] ?? 0;
-                
-                // Determine color
-                if ($number == 0) $color = 'red,violet';
-                elseif ($number == 5) $color = 'green,violet';
-                elseif (in_array($number, [1,3,7,9])) $color = 'green';
-                elseif (in_array($number, [2,4,6,8])) $color = 'red';
-                else $color = '';
-                
-                $premium = $item['premium'] ?? 0;
-                $sum = $item['sum'] ?? 0;
-                
-                echo json_encode([
-                    'code' => 0,
-                    'msg' => 'Succeed',
-                    'msgCode' => 0,
-                    'data' => [
-                        'status' => 1,
-                        'data' => [
-                            'issueNumber' => $issueNumber,
-                            'number' => $number,
-                            'color' => $color,
-                            'premium' => $premium,
-                            'sum' => $sum,
-                            'state' => 1
-                        ]
-                    ]
-                ]);
-                exit();
-            }
-        }
+    if (!function_exists('wingo_ensure_table')) continue;
+    wingo_ensure_table($conn, $table);
+    wingo_ensure_win_column($conn, $table);
+
+    $st = wingo_settle_issue($conn, $table, $uid, $issue, $num);
+    if ($st['hadBets']) {
+        $out[] = [
+            'issueNumber' => $issue,
+            'typeName'    => $typeName,
+            'number'      => strval($num),
+            'winAmount'   => $st['winAmount'],
+            'state'       => 1,
+        ];
     }
 }
 
-// Not found
 echo json_encode([
     'code' => 0,
     'msg' => 'Succeed',
     'msgCode' => 0,
-    'data' => ['status' => null, 'data' => null]
+    'data' => $out,
+    'serviceNowTime' => $shnunc,
 ]);
 ?>

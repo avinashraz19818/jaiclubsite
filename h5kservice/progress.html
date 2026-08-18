@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+    <title>Progress Query</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, sans-serif; -webkit-user-select: none; user-select: none; }
+        body { background-color: #f8faff; color: #333; }
+        .header { background: #fff; height: 50px; display: flex; align-items: center; padding: 0 15px; border-bottom: 1px solid #f0f1f5; }
+        .form-container { padding: 20px; }
+        label { display: block; font-size: 15px; font-weight: 500; margin-bottom: 10px; color: #444; }
+        input { width: 100%; padding: 14px; border: 1px solid #eee; border-radius: 8px; outline: none; background: #fff; font-size: 14px; box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
+        .confirm-btn { width: 100%; padding: 14px; background: #4d82f7; color: white; border: none; border-radius: 30px; font-size: 17px; margin-top: 40px; box-shadow: 0 4px 12px rgba(77, 130, 247, 0.3); font-weight: 500; cursor: pointer; }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+    <header class="header">
+        <i data-lucide="chevron-left" onclick="history.back()" style="cursor:pointer;"></i>
+        <div style="flex:1; text-align:center; font-size:18px; font-weight: 500;">Progress Query</div>
+    </header>
+
+    <div class="form-container">
+        <label>Account</label>
+        <input type="text" id="acc_id" placeholder="Please enter ID account / Username" required>
+        <button class="confirm-btn" onclick="checkStatus()">Confirm</button>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        function checkStatus() {
+            const id = document.getElementById('acc_id').value;
+            if(id.trim() === "") { alert("Please enter your Account ID"); return; }
+            // Redirecting to the result page
+            window.location.href = 'query-result.html?uid=' + id;
+        }
+        // Protection
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        document.onkeydown = e => { if(e.keyCode == 123 || (e.ctrlKey && e.shiftKey && e.keyCode == 73)) return false; };
+    </script>
+</body>
+</html>

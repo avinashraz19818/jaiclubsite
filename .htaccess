@@ -1,0 +1,29 @@
+RewriteEngine On
+
+# Handle /web/config -> /web/config.php
+RewriteRule ^web/config$ web/config.php [L,QSA]
+RewriteRule ^web/config/(.*)$ web/config.php/$1 [L,QSA]
+
+# API rewrites
+RewriteRule ^deepanshu/api/webapi/(.+)$ deepanshu/api/webapi/$1 [L,QSA]
+
+# Handle OPTIONS for CORS
+RewriteCond %{REQUEST_METHOD} OPTIONS
+RewriteRule ^ - [R=200,L]
+
+# Security: Hide .htaccess
+<Files .htaccess>
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+# PHP Settings
+<IfModule mod_php.c>
+    php_value display_errors 0
+    php_value error_reporting 0
+</IfModule>
+
+# Fallback for PHP files without extension
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([^.]+)$ $1.php [L,QSA]

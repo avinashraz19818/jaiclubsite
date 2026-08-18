@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Problems</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; -webkit-user-select: none; user-select: none; }
+        body { background-color: #f8faff; }
+        .form { padding: 20px; }
+        textarea { width: 100%; height: 120px; padding: 12px; border: 1px solid #eee; border-radius: 8px; resize: none; }
+        .confirm-btn { width: 100%; padding: 14px; background: #4d82f7; color: white; border: none; border-radius: 30px; }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+    <div style="padding:15px; background:#fff; border-bottom:1px solid #eee; text-align:center;">Game Problems</div>
+    <form class="form" action="save_data.php" method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="form_type" value="Game Problems">
+        <div style="margin-bottom:15px;"><label>ID SIKKIMGame *</label><input type="text" name="uid" style="width:100%; padding:12px; border:1px solid #eee; border-radius:8px;" required></div>
+        <div style="margin-bottom:15px;"><label>Explain issue *</label><textarea name="description" required maxlength="500"></textarea></div>
+        <div style="margin-bottom:15px;"><label>Attach screenshot *</label><input type="file" name="problem_img" required></div>
+        <button type="submit" class="confirm-btn">Confirm</button>
+    </form>
+    <script>
+        lucide.createIcons();
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        document.onkeydown = e => { if(e.keyCode == 123 || (e.ctrlKey && e.shiftKey && e.keyCode == 73)) return false; };
+    </script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+{
+    "data": {
+        "typelist": [
+            {
+                "payID": 1,
+                "payTypeID": 0,
+                "payName": "UPI-QR",
+                "paySysName": null,
+                "payNameUrl": "https://ossimg.envyenvelope.com/daman/payNameIcon/payNameIcon_20250513173810wh39.png",
+                "payNameUrl2": "https://ossimg.envyenvelope.com/daman/payNameIcon/payNameIcon_20250513173810wh39.png",
+                "minPrice": 0.0,
+                "maxPrice": 0.0,
+                "scope": null,
+                "typeName": "UPI-QR",
+                "typeNameCode": 0,
+                "maxRechargeRifts": 0.0100,
+                "sort": 11,
+                "vipRechargeRate": 0.0
+            },
+            {
+                "payID": 1,
+                "payTypeID": 0,
+                "payName": "UPI x QR",
+                "paySysName": null,
+                "payNameUrl": "https://ossimg.envyenvelope.com/daman/payNameIcon/payNameIcon_202308080410066jdc.png",
+                "payNameUrl2": "https://ossimg.envyenvelope.com/daman/payNameIcon/payNameIcon2_20230808041006978u.png",
+                "minPrice": 0.0,
+                "maxPrice": 0.0,
+                "scope": null,
+                "typeName": "UPI x QR",
+                "typeNameCode": 0,
+                "maxRechargeRifts": 0.0100,
+                "sort": 11,
+                "vipRechargeRate": 0.0
+            },
+            {
+                "payID": 1,
+                "payTypeID": 0,
+                "payName": "E-Wallet",
+                "paySysName": null,
+                "payNameUrl": "https://ossimg.envyenvelope.com/daman/payNameIcon/payNameIcon_20230824183241hlx2.png",
+                "payNameUrl2": "https://ossimg.envyenvelope.com/daman/payNameIcon/payNameIcon2_20230824183242ljgj.png",
+                "minPrice": 0.0,
+                "maxPrice": 0.0,
+                "scope": null,
+                "typeName": "E-Wallet",
+                "typeNameCode": 0,
+                "maxRechargeRifts": 0.0100,
+                "sort":11,
+                "vipRechargeRate": 0.0
+            },
+            {
+                "payID": 11,
+                "payTypeID": 0,
+                "payName": "USDT-TRC20",
+                "paySysName": null,
+                "payNameUrl": "https://ossimg.envyenvelope.com/daman/payNameIcon/payNameIcon_2023080804094137ww.png",
+                "payNameUrl2": "https://ossimg.envyenvelope.com/daman/payNameIcon/payNameIcon2_2023080803505849xj.png",
+                "minPrice": 0.0,
+                "maxPrice": 0.0,
+                "scope": null,
+                "typeName": "USDT",
+                "typeNameCode": 9205,
+                "maxRechargeRifts": 0.0000,
+                "sort": 4,
+                "vipRechargeRate": 0.0
+            },
+            {
+                "payID": 21,
+                "payTypeID": 0,
+                "payName": "ARPay",
+                "paySysName": null,
+                "payNameUrl": "https://ossimg.envyenvelope.com/daman/payNameIcon/payNameIcon_20250106111201vari.jpg",
+                "payNameUrl2": "https://ossimg.envyenvelope.com/daman/payNameIcon/payNameIcon2_20250106111201vknc.jpg",
+                "minPrice": 0.0,
+                "maxPrice": 0.0,
+                "scope": null,
+                "typeName": "AR Pay",
+                "typeNameCode": 9223,
+                "maxRechargeRifts": 0.0000,
+                "sort": 0,
+                "vipRechargeRate": 0.0
+            }
+        ]
+    },
+    "code": 0,
+    "msg": "Succeed",
+    "msgCode": 0,
+    "serviceNowTime": "2026-02-22 14:13:48"
+}

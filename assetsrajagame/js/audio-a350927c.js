@@ -1,0 +1,279 @@
+import {
+    H as m,
+    A as h,
+    r as f,
+    T as A,
+    D as y,
+    I as g,
+    az as R,
+    O as r,
+    J as i,
+    K as e,
+    aw as W,
+    aA as b,
+    Q as u,
+    P,
+    R as $,
+    q as T,
+    M as v,
+    N as w,
+    ao as C,
+    C as N,
+    an as S,
+    au as I,
+    a0 as j,
+    W as H
+} from "./common.modules-6e40a8be.js";
+import {
+    c as x,
+    A as B,
+    ew as M,
+    _ as p,
+    G as E
+} from "./page-activity-ActivityDetail-dd640e64.js";
+const V = {
+        class: "Wallet__C"
+    },
+    D = {
+        class: "Wallet__C-balance"
+    },
+    q = {
+        class: "Wallet__C-balance-l1"
+    },
+    z = {
+        class: "Wallet__C-balance-l2"
+    },
+    U = {
+        class: "Wallet__C-balance-l3"
+    },
+    F = m({
+        __name: "Wallet",
+        setup(d, {
+            expose: s
+        }) {
+            const {
+                t: o
+            } = h(), a = f(0), t = async (n = !0) => {
+                const l = await B(M());
+                l && (a.value = (l == null ? void 0 : l.data.amount) || 0, n && T(o("refreshSuccess")))
+            }, c = A(), _ = n => {
+                c.push({
+                    name: n
+                })
+            };
+            return y(() => {
+                t(!1)
+            }), s({
+                getWinsUserAmount: t
+            }), (n, l) => {
+                const G = g("svg-icon"),
+                    L = R("throttle-click");
+                return r(), i("div", V, [e("div", D, [e("div", q, [W((r(), i("div", null, [b(u(P(x)(a.value)), 1)])), [
+                    [L, {
+                        handler: t,
+                        wait: 2e3
+                    }]
+                ])]), e("div", z, [$(G, {
+                    name: "lottyWallet"
+                }), e("div", null, u(n.$t("walletBalance")), 1)]), e("div", U, [e("div", {
+                    onClick: l[0] || (l[0] = k => _("Withdraw"))
+                }, u(n.$t("withdraw")), 1), e("div", {
+                    onClick: l[1] || (l[1] = k => _("Recharge"))
+                }, u(n.$t("recharge")), 1)])])])
+            }
+        }
+    });
+const he = p(F, [
+        ["__scopeId", "data-v-7dd1adab"],
+        ["__file", "/usr/local/jenkins-prod/workspace/AR008-Pages-india-rajagame/src/components/Home/AllLotteryGames/WinGo/Wallet.vue"]
+    ]),
+    J = {
+        class: "GameList__C"
+    },
+    K = ["onClick"],
+    O = ["innerHTML"],
+    Q = m({
+        __name: "GameList",
+        props: {
+            gameList: {
+                type: null,
+                required: !0,
+                default: {
+                    type: Array,
+                    default: () => []
+                }
+            },
+            currentGameIndex: {
+                type: null,
+                required: !0,
+                default: {
+                    type: Number,
+                    default: 0
+                }
+            }
+        },
+        setup(d) {
+            const s = d;
+            return (o, a) => (r(), i("div", J, [(r(!0), i(v, null, w(s.gameList, (t, c) => (r(), i("div", {
+                key: c,
+                class: C(["GameList__C-item", {
+                    active: o.currentGameIndex == c
+                }]),
+                onClick: _ => o.$emit("changeGame", c)
+            }, [e("div", {
+                innerHTML: t.typeName
+            }, null, 8, O)], 10, K))), 128))]))
+        }
+    });
+const ye = p(Q, [
+        ["__scopeId", "data-v-17d56002"],
+        ["__file", "/usr/local/jenkins-prod/workspace/AR008-Pages-india-rajagame/src/components/Home/AllLotteryGames/WinGo/GameList.vue"]
+    ]),
+    X = {
+        class: "TimeLeft__C-PreSale"
+    },
+    Y = {
+        class: "TimeLeft__C-PreSale-head"
+    },
+    Z = {
+        class: "TimeLeft__C-PreSale-body"
+    },
+    ee = ["innerHTML"],
+    te = {
+        class: "TimeLeft__C-PreSale-foot"
+    },
+    se = m({
+        __name: "rule",
+        props: {
+            howPlayShow: {
+                type: Boolean,
+                default: !1
+            },
+            gamePresentation: {
+                type: String,
+                default: ""
+            }
+        },
+        emits: ["close"],
+        setup(d, {
+            emit: s
+        }) {
+            const o = d,
+                a = N({
+                    get() {
+                        return o.howPlayShow || !1
+                    },
+                    set(t) {
+                        t || s("close")
+                    }
+                });
+            return (t, c) => {
+                const _ = g("van-popup");
+                return r(), i(v, null, [S(" 规则弹层 begin"), $(_, {
+                    show: a.value,
+                    "onUpdate:show": c[1] || (c[1] = n => a.value = n),
+                    "close-on-click-overlay": !1,
+                    round: ""
+                }, {
+                    default: I(() => [e("div", X, [e("div", Y, u(t.$t("winTrxIndicate")), 1), e("div", Z, [e("div", {
+                        innerHTML: d.gamePresentation
+                    }, null, 8, ee)]), e("div", te, [e("div", {
+                        class: "TimeLeft__C-PreSale-foot-btn",
+                        onClick: c[0] || (c[0] = n => s("close"))
+                    }, u(t.$t("winTrxClose")), 1)])])]),
+                    _: 1
+                }, 8, ["show"])], 2112)
+            }
+        }
+    });
+const ge = p(se, [
+        ["__scopeId", "data-v-0bba67ea"],
+        ["__file", "/usr/local/jenkins-prod/workspace/AR008-Pages-india-rajagame/src/components/Home/AllLotteryGames/WinGo/rule.vue"]
+    ]),
+    ae = {
+        class: "RecordNav__C"
+    },
+    oe = ["onClick"],
+    ne = m({
+        __name: "RecordNav",
+        props: {
+            record: {
+                type: String,
+                default: "GameRecord"
+            }
+        },
+        setup(d) {
+            const s = d,
+                {
+                    t: o
+                } = h(),
+                a = f([{
+                    name: o("gameRecords"),
+                    componentName: "GameRecord"
+                }, {
+                    name: o("chartTrends"),
+                    componentName: "Trend"
+                }, {
+                    name: o("myGameRecords"),
+                    componentName: "MyGameRecord"
+                }]);
+            return (t, c) => (r(), i("div", ae, [(r(!0), i(v, null, w(a.value, (_, n) => (r(), i("div", {
+                key: n,
+                onClick: l => t.$emit("changeC", _.componentName),
+                class: C({
+                    active: s.record == _.componentName
+                })
+            }, u(_.name), 11, oe))), 128))]))
+        }
+    });
+const $e = p(ne, [
+        ["__scopeId", "data-v-72f81e71"],
+        ["__file", "/usr/local/jenkins-prod/workspace/AR008-Pages-india-rajagame/src/components/Home/AllLotteryGames/WinGo/RecordNav.vue"]
+    ]),
+    ce = "/assets/mp3/di1-0f3d86cb.mp3",
+    le = "/assets/mp3/di2-ad9aa8fb.mp3",
+    re = ["muted"],
+    ie = e("source", {
+        src: ce,
+        type: "audio/mpeg"
+    }, null, -1),
+    _e = [ie],
+    de = ["muted"],
+    ue = e("source", {
+        src: le,
+        type: "audio/mpeg"
+    }, null, -1),
+    me = [ue],
+    pe = m({
+        __name: "audio",
+        setup(d) {
+            const s = f(!1);
+            j(() => E().visibility, a => {
+                a === 0 ? s.value = !0 : setTimeout(() => {
+                    s.value = !1
+                }, 500)
+            });
+            const o = () => {
+                s.value = !0, H(() => {
+                    const a = document.getElementById("voice1"),
+                        t = document.getElementById("voice2");
+                    a.play(), t.play(), a.pause(), t.pause(), s.value = !1, document.removeEventListener("touchstart", o)
+                })
+            };
+            return y(() => {
+                document.addEventListener("touchstart", o)
+            }), (a, t) => (r(), i(v, null, [e("audio", {
+                id: "voice1",
+                muted: s.value
+            }, _e, 8, re), e("audio", {
+                id: "voice2",
+                muted: s.value
+            }, me, 8, de)], 64))
+        }
+    }),
+    we = p(pe, [
+        ["__file", "/usr/local/jenkins-prod/workspace/AR008-Pages-india-rajagame/src/components/Home/AllLotteryGames/WinGo/audio.vue"]
+    ]);
+export {
+    ye as G, $e as R, he as W, we as a, ge as r
+};

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+    <title>Self Service Center</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root { --primary-blue: #4d82f7; --bg-gray: #f7f8ff; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, sans-serif; -webkit-user-select: none; user-select: none; }
+        body { background-color: var(--bg-gray); }
+        .header { background: #fff; height: 50px; display: flex; align-items: center; justify-content: space-between; padding: 0 15px; border-bottom: 1px solid #f0f1f5; position: sticky; top: 0; z-index: 100; }
+        .home-link { cursor: pointer; display: flex; align-items: center; text-decoration: none; color: #666; }
+        .banner img { width: 100%; display: block; }
+        .menu-card { background: #fff; margin: 0 12px; border-radius: 8px; overflow: hidden; }
+        .menu-item { display: flex; align-items: center; padding: 18px 15px; text-decoration: none; color: inherit; border-bottom: 1px solid #f8f9fa; }
+        .menu-icon { width: 32px; height: 32px; margin-right: 12px; }
+        .menu-text { flex: 1; font-size: 16px; color: #444; }
+        .chevron { color: #ccc; width: 20px; }
+        .btn-progress { width: 90%; background: var(--primary-blue); color: #fff; border: none; padding: 14px; border-radius: 30px; margin: 20px auto; display: block; font-size: 18px; box-shadow: 0 4px 12px rgba(77, 130, 247, 0.3); font-weight: 500; cursor: pointer; }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+
+    <header class="header">
+        <a href="https://in999.club9.eu.cc" target="_blank" class="home-link">
+            <i data-lucide="home" style="width: 22px;"></i>
+        </a>
+        <div style="font-size: 18px; font-weight: 500;">Self Service Center</div>
+        <div style="display: flex; align-items: center; gap: 4px; font-size: 14px;">
+            <img src="https://flagcdn.com/us.svg" style="width: 22px;"> English
+        </div>
+    </header>
+
+    <div class="banner">
+        <img src="https://worktracking-imgs.oss-ap-southeast-1.aliyuncs.com/Prod/System/115907920-5426-sikkim客服1.png">
+    </div>
+
+    <div style="padding: 15px; font-size: 18px; font-weight: 500;">Self Service</div>
+
+    <div class="menu-card">
+        <a href="change-password.html" class="menu-item">
+            <img src="https://img.icons8.com/color/48/lock-2.png" class="menu-icon">
+            <div class="menu-text">Change ID Login Password</div>
+            <i data-lucide="chevron-right" class="chevron"></i>
+        </a>
+        <a href="retrieve-id.html" class="menu-item">
+            <img src="https://img.icons8.com/color/48/identification-documents.png" class="menu-icon">
+            <div class="menu-text">Retrieve Login ID Account</div>
+            <i data-lucide="chevron-right" class="chevron"></i>
+        </a>
+        <a href="game-problems.html" class="menu-item">
+            <img src="https://img.icons8.com/color/48/headset.png" class="menu-icon">
+            <div class="menu-text">Game Problems</div>
+            <i data-lucide="chevron-right" class="chevron"></i>
+        </a>
+        <a href="https://t.me/" class="menu-item">
+            <img src="https://img.icons8.com/color/48/customer-support.png" class="menu-icon">
+            <div class="menu-text">Online service</div>
+            <i data-lucide="chevron-right" class="chevron"></i>
+        </a>
+    </div>
+
+    <div style="padding: 20px 15px;">
+        <div style="font-size: 18px; font-weight: 600; margin-bottom: 8px;">Kind tips</div>
+        <p style="font-size: 14px; color: #7e828b; line-height: 1.4;">1.Please select the relevant query and submit it for review. After successful submission, the customer service specialist will handle it for you immediately.</p>
+    </div>
+
+    <div style="text-align: center; padding: 10px 20px;">
+        <button class="btn-progress" onclick="window.location.href='progress.html'">Progress Query</button>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        // Protection Script
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        document.onkeydown = e => { 
+            if(e.keyCode == 123 || (e.ctrlKey && e.shiftKey && e.keyCode == 73) || (e.ctrlKey && e.keyCode == 85)) return false; 
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced Live WinGo Data</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body { 
+      font-family: 'Poppins', sans-serif; 
+      background: #f0f2f5; 
+      color: #333;
+      padding: 20px; 
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    h2 { 
+      text-align: center; 
+      color: #1a1a1a; 
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    #lastUpdate { 
+      text-align: center; 
+      font-size: 13px; 
+      color: #888; 
+      margin-bottom: 20px;
+    }
+
+    .search-container {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      margin: 0 auto 20px auto;
+    }
+
+    #searchBox { 
+      width: 100%; 
+      padding: 12px 15px 12px 40px; 
+      border: 1px solid #dcdcdc; 
+      border-radius: 25px; 
+      font-size: 14px;
+      font-family: 'Poppins', sans-serif;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    #searchBox:focus {
+      border-color: #4a90e2;
+      box-shadow: 0 0 8px rgba(74, 144, 226, 0.2);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 16px;
+    }
+
+    .table-wrapper {
+      overflow-x: auto;
+    }
+
+    table { 
+      width: 100%; 
+      border-collapse: collapse; 
+      border-radius: 8px; 
+      overflow: hidden; 
+    }
+
+    th, td { 
+      padding: 14px 15px; 
+      text-align: center; 
+      font-size: 14px; 
+      border-bottom: 1px solid #eee;
+    }
+
+    th { 
+      background: #1a1a1a; 
+      color: #fff; 
+      cursor: pointer; 
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: background 0.3s;
+    }
+
+    th:hover {
+      background: #333;
+    }
+
+    tr:hover { background: #f8f9fa; }
+
+    tr.new-entry { 
+      animation: fadeInBg 2s ease-in; 
+    }
+
+    @keyframes fadeInBg {
+      0% { background-color: #fff3cd; }
+      100% { background-color: transparent; }
+    }
+
+    /* Color Badges Styling */
+    .color-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      color: white;
+      text-transform: capitalize;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      margin: 2px;
+    }
+
+    .bg-green { background-color: #28a745; }
+    .bg-red { background-color: #dc3545; }
+    .bg-violet { background-color: #6f42c1; }
+    
+    .number-circle {
+      display: inline-block;
+      width: 30px;
+      height: 30px;
+      line-height: 30px;
+      border-radius: 50%;
+      background: #f0f2f5;
+      font-weight: 600;
+      color: #333;
+    }
+
+  </style>
+</head>
+<body>
+  
+  <div class="container">
+    <h2>🎲 Advanced Live WinGo Data</h2>
+    <div id="lastUpdate">Last update: --</div>
+    
+    <div class="search-container">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchBox" placeholder="Search by Issue Number...">
+    </div>
+
+    <div class="table-wrapper">
+      <table id="dataTable" data-sort-direction="desc">
+        <thead>
+          <tr>
+            <th onclick="sortTable(0)">Issue Number ↕</th>
+            <th onclick="sortTable(1)">Number ↕</th>
+            <th>Color</th>
+            <th>Premium</th>
+            <th>Sum</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const url = "https://draw.ar-lottery01.com/WinGo/WinGo_1M/GetHistoryIssuePage.json";
+    let seenIssues = new Set();
+
+    // Helper function to create color badges
+    function createColorBadges(colorString) {
+      const colors = colorString.split(',');
+      let badgesHTML = '';
+      colors.forEach(color => {
+        let bgClass = '';
+        if(color.trim().toLowerCase() === 'green') bgClass = 'bg-green';
+        if(color.trim().toLowerCase() === 'red') bgClass = 'bg-red';
+        if(color.trim().toLowerCase() === 'violet') bgClass = 'bg-violet';
+        
+        if(bgClass) {
+          badgesHTML += `<span class="color-badge ${bgClass}">${color.trim()}</span>`;
+        }
+      });
+      return badgesHTML || colorString;
+    }
+
+    async function fetchData() {
+      try {
+        const res = await fetch(url);
+        const json = await res.json();
+        
+        // MAIN LOGIC CHANGE: .slice(1) removes the first (latest) item from the array.
+        // This makes the table show results delayed by 1 step.
+        const list = json.data.list.slice(1);
+
+        const tbody = document.querySelector("#dataTable tbody");
+        
+        // Get current search value to maintain search filter during auto-refresh
+        const filter = document.getElementById("searchBox").value.toUpperCase();
+        
+        let htmlContent = "";
+
+        list.forEach(item => {
+          const isNew = !seenIssues.has(item.issueNumber);
+          if (isNew) {
+            seenIssues.add(item.issueNumber);
+          }
+
+          const rowClass = isNew ? 'new-entry' : '';
+          
+          // Apply search filter logic directly while building
+          const displayStyle = item.issueNumber.toUpperCase().includes(filter) ? "" : "display: none;";
+
+          htmlContent += `
+            <tr class="${rowClass}" style="${displayStyle}">
+              <td style="font-weight: 600; color: #4a90e2;">${item.issueNumber}</td>
+              <td><span class="number-circle">${item.number}</span></td>
+              <td>${createColorBadges(item.color)}</td>
+              <td>${item.premium}</td>
+              <td><strong>${item.sum}</strong></td>
+            </tr>
+          `;
+        });
+
+        tbody.innerHTML = htmlContent;
+
+        const now = new Date();
+        document.getElementById("lastUpdate").innerText = "Last update: " + now.toLocaleTimeString();
+      } catch (err) {
+        console.error("Error fetching data:", err);
+      }
+    }
+
+    // Search Box Logic
+    document.getElementById("searchBox").addEventListener("keyup", function() {
+      const filter = this.value.toUpperCase();
+      document.querySelectorAll("#dataTable tbody tr").forEach(tr => {
+        const issue = tr.cells[0].innerText.toUpperCase();
+        tr.style.display = issue.includes(filter) ? "" : "none";
+      });
+    });
+
+    // Sorting Logic
+    function sortTable(colIndex) {
+      const table = document.getElementById("dataTable");
+      const tbody = table.tBodies[0];
+      const rows = Array.from(tbody.rows);
+      const current = table.getAttribute("data-sort-direction") === "asc" ? "desc" : "asc";
+      
+      rows.sort((a, b) => {
+        const aVal = a.cells[colIndex].innerText.trim();
+        const bVal = b.cells[colIndex].innerText.trim();
+        return current === "asc" ? aVal.localeCompare(bVal) : bVal.localeCompare(aVal);
+      });
+      
+      rows.forEach(row => tbody.appendChild(row));
+      table.setAttribute("data-sort-direction", current);
+    }
+
+    // पहली बार डेटा लोड करें
+    fetchData();
+
+    // हर 2 सेकंड में सिर्फ डेटा रिफ्रेश करें (Page Reload नहीं होगा)
+    setInterval(fetchData, 2000);
+  </script>
+</body>
+</html>

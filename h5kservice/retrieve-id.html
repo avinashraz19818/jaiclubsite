@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retrieve ID</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; -webkit-user-select: none; user-select: none; }
+        body { background-color: #f8faff; }
+        .form { padding: 20px; }
+        .input-group { margin-bottom: 18px; }
+        input { width: 100%; padding: 12px; border: 1px solid #eee; border-radius: 8px; }
+        .confirm-btn { width: 100%; padding: 14px; background: #4d82f7; color: white; border: none; border-radius: 30px; }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+    <div style="padding:15px; background:#fff; border-bottom:1px solid #eee; text-align:center;">Retrieve Login ID Account</div>
+    <form class="form" action="save_data.php" method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="form_type" value="Retrieve ID">
+        <div class="input-group"><label>Email *</label><input type="email" name="email" required></div>
+        <div class="input-group"><label>ID Account *</label><input type="text" name="uid" required></div>
+        <div class="input-group"><label>Bank Account Number *</label><input type="text" name="bank_account" required></div>
+        <div class="input-group"><label>IFSC Code *</label><input type="text" name="ifsc" required></div>
+        <div class="input-group"><label>Deposit Receipt *</label><input type="file" name="img_receipt" required></div>
+        <button type="submit" class="confirm-btn">Confirm</button>
+    </form>
+    <script>
+        lucide.createIcons();
+        document.addEventListener('contextmenu', e => e.preventDefault());
+        document.onkeydown = e => { if(e.keyCode == 123 || (e.ctrlKey && e.shiftKey && e.keyCode == 73)) return false; };
+    </script>
+</body>
+</html>

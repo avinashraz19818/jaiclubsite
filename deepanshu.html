@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Republic Day Speech by Madhu Kumari</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind:wght@500;700&family=Rozha+One&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #fff5e6;
+            --shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Hind', sans-serif;
+            background-color: var(--bg-color);
+            padding-bottom: 50px;
+        }
+
+        /* --- Header Section --- */
+        header {
+            background: linear-gradient(135deg, #FF9933, #ffffff, #138808);
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 5px solid #000080;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-family: 'Rozha One', serif;
+            color: #000080;
+            font-size: 2.8rem;
+            text-shadow: 2px 2px 0px #fff;
+            margin-bottom: 10px;
+        }
+
+        .presenter-tag {
+            background: #000080;
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            display: inline-block;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        /* --- Main Container --- */
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* --- Generic Box Style --- */
+        .speech-box {
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 15px;
+            position: relative;
+            text-align: center;
+            font-size: 1.2rem;
+            line-height: 1.7;
+            font-weight: 600;
+            color: #333;
+            box-shadow: var(--shadow);
+            border: 3px solid rgba(255,255,255,0.5);
+            transition: transform 0.3s;
+            animation: popIn 0.8s ease-out forwards;
+            opacity: 0;
+            transform: scale(0.9);
+        }
+
+        .speech-box:hover {
+            transform: scale(1.02);
+        }
+
+        /* Quote Icon Styling */
+        .speech-box::before {
+            content: '❝';
+            font-size: 4rem;
+            position: absolute;
+            top: -20px;
+            left: 10px;
+            opacity: 0.2;
+            font-family: serif;
+        }
+
+        /* --- Different Colors for Boxes --- */
+        /* 1. Saffron Style */
+        .style-1 {
+            background: linear-gradient(135deg, #ffe0b2, #ffcc80);
+            color: #d84315;
+            border-left: 8px solid #ff6f00;
+        }
+        
+        /* 2. Blue Style */
+        .style-2 {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            color: #1565c0;
+            border-left: 8px solid #1976d2;
+        }
+
+        /* 3. Green Style */
+        .style-3 {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            color: #2e7d32;
+            border-left: 8px solid #388e3c;
+        }
+
+        /* 4. Purple Style */
+        .style-4 {
+            background: linear-gradient(135deg, #f3e5f5, #e1bee7);
+            color: #6a1b9a;
+            border-left: 8px solid #8e24aa;
+        }
+
+        /* 5. Red/Danger Style (Revolutionary) */
+        .style-5 {
+            background: linear-gradient(135deg, #ffebee, #ffcdd2);
+            color: #c62828;
+            border-left: 8px solid #d32f2f;
+        }
+
+        /* 6. Teal Style */
+        .style-6 {
+            background: linear-gradient(135deg, #e0f2f1, #b2dfdb);
+            color: #00695c;
+            border-left: 8px solid #00897b;
+        }
+
+        /* 7. Yellow/Gold Style */
+        .style-7 {
+            background: linear-gradient(135deg, #fffde7, #fff9c4);
+            color: #f57f17;
+            border-left: 8px solid #fbc02d;
+        }
+
+        /* 8. Tricolor Special */
+        .style-special {
+            background: white;
+            border: 4px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+            color: #000;
+        }
+        .style-special::after {
+            content: '';
+            position: absolute;
+            top: -4px; bottom: -4px;
+            left: -4px; right: -4px;
+            background: linear-gradient(to right, #FF9933, #ffffff, #138808);
+            z-index: -1;
+            border-radius: 15px;
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            background: #222;
+            color: white;
+            border-top: 4px solid #FF9933;
+        }
+
+        /* --- Animation Keyframes --- */
+        @keyframes popIn {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Animation Delays */
+        .box-1 { animation-delay: 0.1s; }
+        .box-2 { animation-delay: 0.3s; }
+        .box-3 { animation-delay: 0.5s; }
+        .box-4 { animation-delay: 0.7s; }
+        .box-5 { animation-delay: 0.9s; }
+        .box-6 { animation-delay: 1.1s; }
+        .box-7 { animation-delay: 1.3s; }
+        .box-8 { animation-delay: 1.5s; }
+        .box-9 { animation-delay: 1.7s; }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div style="font-size: 40px; margin-bottom: 10px;">🇮🇳</div>
+        <h1>गणतंत्र दिवस 2025</h1>
+        <div class="presenter-tag">प्रस्तुतकर्ता: मधु कुमारी (Madhu Kumari)</div>
+    </header>
+
+    <div class="container">
+
+        <div class="speech-box style-1 box-1">
+            <h3>[1. जोरदार आगाज़]</h3>
+            <br>
+            "कुछ नशा तिरंगे की आन का है,<br>
+            कुछ नशा मातृभूमि की शान का है।<br>
+            हम लहराएंगे हर जगह ये तिरंगा,<br>
+            नशा ये हिंदुस्तान की शान का है!"
+        </div>
+
+        <div class="speech-box style-2 box-2">
+            <h3>[2. अभिवादन]</h3>
+            <br>
+            परम आदरणीय मुख्य अतिथि महोदय, ज्ञान के सागर हमारे शिक्षक गण, और मेरे सामने बैठे भारत की उम्मीद—मेरे प्यारे युवा साथियों। आप सभी को 77वें गणतंत्र दिवस की बहुत-बहुत बधाई!
+        </div>
+
+        <div class="speech-box style-3 box-3">
+            <h3>[3. क्यों मनाया जाता है आज का दिन?]</h3>
+            <br>
+            15 अगस्त 1947 को हमें अंग्रेजों से आज़ादी मिली थी, हमारा शरीर आज़ाद हुआ था। लेकिन देश को चलाने के लिए नियम चाहिए थे।
+            <br><br>
+            तब <strong>26 जनवरी 1950</strong> को भारत का संविधान लागू हुआ। इसी दिन भारत सही मायनों में एक 'गणतंत्र' बना। यानी, अब राज उसका नहीं होगा जिसकी लाठी में दम है, बल्कि राज उसका होगा जिसे जनता चुनेगी।
+        </div>
+
+        <div class="speech-box style-4 box-4">
+            <h3>[4. महापुरुषों को नमन]</h3>
+            <br>
+            हमें नमन करना होगा <strong>बाबा साहेब डॉ. भीमराव अंबेडकर</strong> को, जिन्होंने 2 साल, 11 महीने और 18 दिन की तपस्या से हमें दुनिया का सबसे महान संविधान दिया। यह उनकी ही कलम की ताकत है कि आज एक साधारण नागरिक भी अपने हक़ के लिए लड़ सकता है।
+        </div>
+
+        <div class="speech-box style-5 box-5">
+            <h3>[5. बलिदानियों की याद में]</h3>
+            <br>
+            शहीद-ए-आज़म भगत सिंह, चंद्रशेखर आज़ाद, सुभाष चंद्र बोस... वो अपनी जवानी जीने के लिए नहीं, बल्कि वतन पर कुर्बान करने के लिए पैदा हुए थे।
+            <br><br>
+            "जशन आज़ादी का मुबारक हो देश वालों को,<br>
+            लेकर फिर से याद उन शहीदों की कुरबानी को।"
+        </div>
+
+        <div class="speech-box style-6 box-6">
+            <h3>[6. सरहद का दर्द - Emotional]</h3>
+            <br>
+            सियाचिन में एक जवान का शरीर तिरंगे में लिपटकर घर आया। उसकी माँ रो रही थी।
+            <br><br>
+            तभी साथी फौजी ने कहा—"माजी, इसने अपना वादा निभाया है। इसने सिर्फ आपके घर का नहीं, बल्कि पूरे 140 करोड़ हिंदुस्तानियों के घर का ख्याल रखा है, इसलिए आज वो इस तिरंगे में लिपटा है।"
+        </div>
+
+        <div class="speech-box style-7 box-7">
+            <h3>[7. आज की सच्चाई]</h3>
+            <br>
+            आज 'देशभक्ति' सिर्फ WhatsApp Status तक रह गई है। हम सिस्टम को गाली देते हैं, लेकिन खुद हेलमेट नहीं पहनते।
+            <br><br>
+            मेरे भाईयों और बहनों, देश तब बदलेगा जब हम सड़क पर पड़े कचरे को उठाकर डस्टबिन में डालेंगे और ईमानदारी से अपना काम करेंगे।
+        </div>
+
+        <div class="speech-box style-2 box-8">
+            <h3>[8. युवा शक्ति और संकल्प]</h3>
+            <br>
+            हमें धर्म और जाति की दीवारों को तोड़ना होगा। याद रखना—
+            गोलियों का कोई धर्म नहीं होता, और शहीदों की कोई जाति नहीं होती। उनका बस एक ही धर्म था—'हिन्दुस्तान'।
+        </div>
+
+        <div class="speech-box style-special box-9">
+            <h3>[9. दमदार समापन]</h3>
+            <br>
+            "ना सरकार मेरी है, ना रौब मेरा है,<br>
+            ना बड़ा सा नाम मेरा है।<br>
+            मुझे तो बस एक ही बात का गौरव है,<br>
+            कि मैं 'हिन्दुस्तान' का हूँ, और ये 'हिन्दुस्तान' मेरा है!"
+            <br><br>
+            <h2 style="color: #FF9933;">बोलो भारत माता की... जय!</h2>
+            <h2 style="color: #138808;">वंदे... मातरम!</h2>
+        </div>
+
+    </div>
+
+    <footer>
+        Speech By: <span style="color: #FF9933; font-size: 1.4rem;">Madhu Kumari</span>
+        <br>
+        &copy; 2025 Republic Day Celebration
+    </footer>
+
+</body>
+</html>

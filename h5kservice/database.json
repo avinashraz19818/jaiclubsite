@@ -1,0 +1,369 @@
+[
+    {
+        "id": 1768485147,
+        "date": "2026-01-15 13:52:27",
+        "type": "Game Problems",
+        "uid": "13123",
+        "email": "N\/A",
+        "bank": "N\/A",
+        "ifsc": "N\/A",
+        "description": "123123123",
+        "status": "Solved",
+        "remarks": "TRY AGAIN"
+    },
+    {
+        "id": 1768485998,
+        "date": "2026-01-15 14:06:38",
+        "type": "Change Password",
+        "uid": "123123",
+        "email": "N\/A",
+        "description": "N\/A",
+        "images": {
+            "img1": "uploads\/1768485998_photo_2025-08-19_22-48-20.jpg",
+            "img2": "uploads\/1768485998_photo_2025-08-19_22-48-20.jpg"
+        },
+        "status": "Unsolved",
+        "remarks": ""
+    },
+    {
+        "id": 1768552984,
+        "date": "2026-01-16 08:43:04",
+        "type": "Game Problems",
+        "uid": "2257931",
+        "email": "N\/A",
+        "description": "Deposit not received",
+        "images": {
+            "problem_img": "uploads\/1768552984_Screenshot_20260116_141149_FamApp.jpg"
+        },
+        "status": "Unsolved",
+        "remarks": ""
+    },
+    {
+        "id": 1768553241,
+        "date": "2026-01-16 08:47:21",
+        "type": "Game Problems",
+        "uid": "2257931",
+        "email": "N\/A",
+        "description": "Deposit not recived",
+        "images": {
+            "problem_img": "uploads\/1768553241_Screenshot_20260116_141149_FamApp.jpg"
+        },
+        "status": "Unsolved",
+        "remarks": ""
+    },
+    {
+        "id": 1768732553,
+        "date": "2026-01-18 10:35:53",
+        "type": "Retrieve ID",
+        "uid": "2257956",
+        "email": "sagarsikandar57@gmail.com",
+        "description": "N\/A",
+        "images": {
+            "img_receipt": "uploads\/1768732553_Screenshot_20260117_135345.jpg"
+        },
+        "status": "Unsolved",
+        "remarks": ""
+    },
+    {
+        "id": 1768732576,
+        "date": "2026-01-18 10:36:16",
+        "type": "Game Problems",
+        "uid": "2257956",
+        "email": "N\/A",
+        "description": "Withdrawal School",
+        "images": {
+            "problem_img": "uploads\/1768732576_Screenshot_20260117_135345.jpg"
+        },
+        "status": "Unsolved",
+        "remarks": ""
+    },
+    {
+        "id": 1768732585,
+        "date": "2026-01-18 10:36:25",
+        "type": "Retrieve ID",
+        "uid": "2257956",
+        "email": "sagarsikandar57@gmail.com",
+        "description": "N\/A",
+        "images": {
+            "img_receipt": "uploads\/1768732585_Screenshot_20260117_135345.jpg"
+        },
+        "status": "Unsolved",
+        "remarks": ""
+    },
+    {
+        "id": 1768758644,
+        "date": "2026-01-18 17:50:44",
+        "type": "Game Problems",
+        "uid": "2257991",
+        "email": "N\/A",
+        "description": "Please give the withdrawal faster\r\nW2026011817687569029207",
+        "images": {
+            "problem_img": "uploads\/1768758644_Screenshot_20260118_225150.jpg"
+        },
+        "status": "Unsolved",
+        "remarks": ""
+    },
+    {
+        "id": 1768785392,
+        "date": "2026-01-19 01:16:32",
+        "type": "Game Problems",
+        "uid": "2257991",
+        "email": "N\/A",
+        "description": "My withdrawal has not commed please give the withdrawal \r\nW2026011817687569029207",
+        "images": {
+            "problem_img": "uploads\/1768785392_Screenshot_20260119_052925.jpg"
+        },
+        "status": "Unsolved",
+        "remarks": ""
+    },
+    {
+        "id": 1768811288,
+        "date": "2026-01-19 08:28:08",
+        "type": "Game Problems",
+        "uid": "2258011",
+        "email": "N\/A",
+        "description": "Payment success nahi hua hai payment Mera success Hai game mein Paisa nahin aaya hai",
+        "images": {
+            "problem_img": "uploads\/1768811288_Screenshot_2026-01-19-13-54-45-27_944a2809ea1b4cda6ef12d1db9048ed3.jpg"
+        },
+        "status": "Unsolved",
+        "remarks": ""
+    },
+    {
+        "id": 1768812688,
+        "date": "2026-01-19 08:51:28",
+        "type": "Game Problems",
+        "uid": "2257991",
+        "email": "N\/A",
+        "description": "My withdrawal has not commed \r\nW2026011817687569029207",
+        "images": {
+            "problem_img": "uploads\/1768812688_Screenshot_20260119_052925.jpg"
+        },
+        "status": "Unsolved",
+        "remarks": ""
+    },
+    {
+        "id": 1768829611,
+        "date": "2026-01-19 13:33:31",
+        "type": "Game Problems",
+        "uid": "2258006",
+        "email": "N\/A",
+        "description": "W2026011917688260236118",
+        "images": {
+            "problem_img": "uploads\/1768829611_Screenshot_2026-01-19-19-02-36-44_40deb401b9ffe8e1df2f1cc5ba480b12.jpg"
+        },
+        "status": "Unsolved",
+        "remarks": ""
+    },
+    {
+        "id": 1768832104,
+        "date": "2026-01-19 14:15:04",
+        "type": "Game Problems",
+        "uid": "2258006",
+        "email": "N\/A",
+        "description": "W2026011917688236255270",
+        "images": {
+            "problem_img": "uploads\/1768832104_Screenshot_2026-01-19-19-02-36-44_40deb401b9ffe8e1df2f1cc5ba480b12.jpg"
+        },
+        "status": "Unsolved",
+        "remarks": ""
+    },
+    {
+        "id": 1768910206,
+        "date": "2026-01-20 11:56:46",
+        "type": "Game Problems",
+        "uid": "2258038",
+        "email": "N\/A",
+        "description": "meri ID Abhi tak Paisa nahin aaya Maine deposit Bhi kar Diya 300 ka please add and thank you",
+        "images": {
+            "problem_img": "uploads\/1768910206_IMG_4637.png"
+        },
+        "status": "Unsolved",
+        "remarks": ""
+    },
+    {
+        "id": 1768912229,
+        "date": "2026-01-20 12:30:29",
+        "type": "Change Password",
+        "uid": "6377178966",
+        "email": "N\/A",
+        "description": "N\/A",
+        "images": {
+            "img1": "uploads\/1768912229_Screenshot_20260120_175918.jpg",
+            "img2": "uploads\/1768912229_Screenshot_20260120_175744.jpg"
+        },
+        "status": "Unsolved",
+        "remarks": ""
+    },
+    {
+        "id": 1768919978,
+        "date": "2026-01-20 14:39:38",
+        "type": "Game Problems",
+        "uid": "2258021",
+        "email": "N\/A",
+        "description": "Deposit not success game account me",
+        "images": {
+            "problem_img": "uploads\/1768919978_Screenshot_2026-01-20-20-05-13-19_944a2809ea1b4cda6ef12d1db9048ed3.jpg"
+        },
+        "status": "Unsolved",
+        "remarks": ""
+    },
+    {
+        "id": 1768923296,
+        "date": "2026-01-20 15:34:56",
+        "type": "Game Problems",
+        "uid": "2258029",
+        "email": "N\/A",
+        "description": "200 ruppes deposit but money not recieve  ",
+        "images": {
+            "problem_img": "uploads\/1768923296_Screenshot_2026-01-20-21-01-21-98_948cd9899890cbd5c2798760b2b95377.jpg"
+        },
+        "status": "Unsolved",
+        "remarks": ""
+    },
+    {
+        "id": 1768925720,
+        "date": "2026-01-20 16:15:20",
+        "type": "Game Problems",
+        "uid": "2258029",
+        "email": "N\/A",
+        "description": "I didn't get the payment please give me the withdrawal fund",
+        "images": {
+            "problem_img": "uploads\/1768925720_Screenshot_2026_0120_212421.png"
+        },
+        "status": "Unsolved",
+        "remarks": ""
+    },
+    {
+        "id": 1768932270,
+        "date": "2026-01-20 18:04:30",
+        "type": "Retrieve ID",
+        "uid": "Ambava meena ",
+        "email": "inderkharadiinderkharadi@gmail.com",
+        "description": "N\/A",
+        "images": {
+            "img_receipt": "uploads\/1768932270_Screenshot_20260120_233343.jpg"
+        },
+        "status": "Unsolved",
+        "remarks": ""
+    },
+    {
+        "id": 1768932300,
+        "date": "2026-01-20 18:05:00",
+        "type": "Retrieve ID",
+        "uid": "Ambava meena ",
+        "email": "inderkharadiinderkharadi@gmail.com",
+        "description": "N\/A",
+        "images": {
+            "img_receipt": "uploads\/1768932300_Screenshot_20260120_233343.jpg"
+        },
+        "status": "Unsolved",
+        "remarks": ""
+    },
+    {
+        "id": 1768932317,
+        "date": "2026-01-20 18:05:17",
+        "type": "Retrieve ID",
+        "uid": "Ambava meena ",
+        "email": "inderkharadiinderkharadi@gmail.com",
+        "description": "N\/A",
+        "images": {
+            "img_receipt": "uploads\/1768932317_Screenshot_20260120_233343.jpg"
+        },
+        "status": "Unsolved",
+        "remarks": ""
+    },
+    {
+        "id": 1768934715,
+        "date": "2026-01-20 18:45:15",
+        "type": "Game Problems",
+        "uid": "2258029",
+        "email": "N\/A",
+        "description": "I didn't get the payment please give me the withdrawal fund",
+        "images": {
+            "problem_img": "uploads\/1768934715_Screenshot_2026_0120_212421.png"
+        },
+        "status": "Unsolved",
+        "remarks": ""
+    },
+    {
+        "id": 1768972451,
+        "date": "2026-01-21 05:14:11",
+        "type": "Game Problems",
+        "uid": "2258043",
+        "email": "N\/A",
+        "description": "Dipogit500 not risive",
+        "images": {
+            "problem_img": "uploads\/1768972451_Screenshot_2026-01-21-10-15-16-833_net.one97.paytm.jpg"
+        },
+        "status": "Unsolved",
+        "remarks": ""
+    },
+    {
+        "id": 1768975093,
+        "date": "2026-01-21 05:58:13",
+        "type": "Change Password",
+        "uid": "50000",
+        "email": "N\/A",
+        "description": "N\/A",
+        "images": {
+            "img1": "uploads\/1768975093_Screenshot_20260121_112725_Chrome.jpg",
+            "img2": "uploads\/1768975093_Screenshot_20260121_112725_Chrome.jpg"
+        },
+        "status": "Unsolved",
+        "remarks": ""
+    },
+    {
+        "id": 1768975332,
+        "date": "2026-01-21 06:02:12",
+        "type": "Change Password",
+        "uid": "50000",
+        "email": "N\/A",
+        "description": "N\/A",
+        "images": {
+            "img1": "uploads\/1768975332_Screenshot_20260121_112912_Chrome.jpg",
+            "img2": "uploads\/1768975332_Screenshot_20260121_112725_Chrome.jpg"
+        },
+        "status": "Unsolved",
+        "remarks": ""
+    },
+    {
+        "id": 1768997486,
+        "date": "2026-01-21 12:11:26",
+        "type": "Game Problems",
+        "uid": "2258043",
+        "email": "N\/A",
+        "description": "Withdrawal not risive",
+        "images": {
+            "problem_img": "uploads\/1768997486_Screenshot_2026-01-21-14-36-22-731_org.telegram.messenger.jpg"
+        },
+        "status": "Unsolved",
+        "remarks": ""
+    },
+    {
+        "id": 1769018071,
+        "date": "2026-01-21 17:54:31",
+        "type": "Game Problems",
+        "uid": "2258060",
+        "email": "N\/A",
+        "description": "Withdrawal problem ",
+        "images": {
+            "problem_img": "uploads\/1769018071_Screenshot_20260121_232412.jpg"
+        },
+        "status": "Unsolved",
+        "remarks": ""
+    },
+    {
+        "id": 1769267091,
+        "date": "2026-01-24 15:04:51",
+        "type": "Game Problems",
+        "uid": "Ambava meena ",
+        "email": "N\/A",
+        "description": "43283171257",
+        "images": {
+            "problem_img": "uploads\/1769267091_Screenshot_20260120_233343.jpg"
+        },
+        "status": "Unsolved",
+        "remarks": ""
+    }
+]
